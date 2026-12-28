@@ -71,7 +71,7 @@ function recordAccounting(a,month){const ac=s.accounting,t=s.pendingAccounting,p
 function phase(){return s.ended?(s.cash<0?'Campaign ended · Insolvent':'Campaign complete · Final assessment'):s.m<12?'The founding':s.m<60?'Building a sustainable company':s.m<120?'A growing township':'The future of PLASS'}
 function row(k,v){return '<div class="line"><span>'+k+'</span><b>'+v+'</b></div>'}
 function stat(k,v,d=''){return '<div class="stat"><small>'+k+'</small><strong>'+v+'</strong><small>'+d+'</small></div>'}
-function paintMap(){let cv=$('map'),c=cv.getContext('2d'),W=cv.width,H=cv.height,unit=52,ox=165,oy=44;c.clearRect(0,0,W,H);c.fillStyle='#b8d5a1';c.fillRect(0,0,W,H);for(let i=0;i<10;i++)for(let j=0;j<10;j++){let shade=(i*13+j*17)%4;c.fillStyle=['#c4dcb1','#c0d9ad','#b6d1a1','#c9deb4'][shade];c.fillRect(ox+i*unit,oy+j*unit,unit-1,unit-1)}c.strokeStyle='#8ba97b';c.lineWidth=2;c.strokeRect(ox,oy,unit*10,unit*10);c.fillStyle='#d5d0ba';c.fillRect(0,oy+2.5*unit,W,13);c.fillRect(ox+4.75*unit,0,12,H);c.fillRect(ox,oy+6.7*unit,unit*10,10);c.fillStyle='#4f8a80';c.fillRect(W-77,0,77,H);c.fillStyle='#d5ceae';c.fillRect(W-83,0,10,H);for(let i=0;i<120;i++){let x=((i*137+33)%W),y=(i*79+29)%H;if(x>ox-7&&x<ox+unit*10+7&&y>oy-7&&y<oy+unit*10+7||x>W-85||Math.abs(y-oy-unit*2.5)<15)continue;c.fillStyle=i%2?'#7da56c':'#6f9b64';c.beginPath();c.arc(x,y,4+i%5,0,Math.PI*2);c.fill()}
+function paintMap(){let cv=$('map'),c=cv.getContext('2d'),W=cv.width,H=cv.height,unit=52,ox=165,oy=44;c.clearRect(0,0,W,H);c.fillStyle='#b8d5a1';c.fillRect(0,0,W,H);for(let i=0;i<10;i++)for(let j=0;j<10;j++){let shade=(i*13+j*17)%4;c.fillStyle=['#c4dcb1','#c0d9ad','#b6d1a1','#c9deb4'][shade];c.fillRect(ox+i*unit,oy+j*unit,unit-1,unit-1)}c.strokeStyle='#8ba97b';c.lineWidth=2;c.strokeRect(ox,oy,unit*10,unit*10);c.fillStyle='#4f8a80';c.fillRect(W-77,0,77,H);c.fillStyle='#d5ceae';c.fillRect(W-83,0,10,H);for(let i=0;i<120;i++){let x=((i*137+33)%W),y=(i*79+29)%H;if(x>ox-7&&x<ox+unit*10+7&&y>oy-7&&y<oy+unit*10+7||x>W-85||Math.abs(y-oy-unit*2.5)<15)continue;c.fillStyle=i%2?'#7da56c':'#6f9b64';c.beginPath();c.arc(x,y,4+i%5,0,Math.PI*2);c.fill()}
 for(const p of plans){let b=s.builds[p.id],x=ox+(p.x-1)*unit+5,y=oy+(p.y-1)*unit+5,w=p.w*unit-10,h=p.h*unit-10;if(!b){c.strokeStyle='#8aa57d';c.setLineDash([3,5]);c.strokeRect(x,y,w,h);c.setLineDash([]);continue}c.fillStyle='#43604433';c.fillRect(x+4,y+5,w,h);c.fillStyle=active(p.id)?p.color:'#deb45e';c.fillRect(x,y,w,h);c.strokeStyle=selected===p.id?'#fff':'#405f55';c.lineWidth=selected===p.id?3:1;c.strokeRect(x,y,w,h);if(active(p.id)&&p.floors>0){c.fillStyle='#ffffff70';for(let q=8;q<w-9;q+=15)c.fillRect(x+q,y+8,7,6);c.fillStyle='#193a3360';c.fillRect(x,y+h-8,w,8)}if(!active(p.id)){c.fillStyle='#ffffff55';c.fillRect(x,y,w*(s.m-b.start)/(b.end-b.start),h)}c.fillStyle='#16352c';c.font='bold 11px system-ui';const label=p.name.split(' ');let lines=[],cur='';for(let word of label){if(c.measureText(cur+' '+word).width>w-6&&cur){lines.push(cur);cur=word}else cur+=(cur?' ':'')+word}if(cur)lines.push(cur);c.textAlign='center';lines.forEach((l,i)=>c.fillText(l,x+w/2,y+h/2+(i-(lines.length-1)/2)*12));}
 c.fillStyle='#244e37';c.font='bold 18px system-ui';c.textAlign='left';c.fillText('BISLIG',18,29);c.font='12px system-ui';c.fillText('100 ha site',18,47);c.fillStyle='#ffffffb9';c.fillRect(17,H-47,90,30);c.fillStyle='#335749';c.fillText('100 m',28,H-28);c.strokeStyle='#335749';c.lineWidth=2;c.beginPath();c.moveTo(25,H-20);c.lineTo(77,H-20);c.stroke();if(!s.land){c.fillStyle='#ffffffb8';c.fillRect(ox,oy,unit*10,unit*10);c.fillStyle='#335749';c.textAlign='center';c.font='bold 23px system-ui';c.fillText('Land awaiting purchase',ox+unit*5,oy+unit*5)}}
 function paintChart(){const c=$('chart').getContext('2d'),W=650,H=270,arr=s.history.slice(-60),max=Math.max(1e6,...arr.map(o=>o.cash)),min=Math.min(0,...arr.map(o=>o.cash));c.clearRect(0,0,W,H);c.strokeStyle='#dbe6dc';c.fillStyle='#667b6e';c.font='12px system-ui';for(let i=0;i<=4;i++){let y=20+i*55;c.beginPath();c.moveTo(82,y);c.lineTo(W-12,y);c.stroke();c.fillText(money(max-(max-min)*i/4),0,y+4)}c.strokeStyle='#335749';c.lineWidth=3;c.beginPath();arr.forEach((o,i)=>{let x=82+i/(Math.max(1,arr.length-1))*(W-96),y=20+(max-o.cash)/(max-min)*220;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillText(time(arr[0].m),82,263);c.fillText(time(arr[arr.length-1].m),W-75,263)}
@@ -96,27 +96,34 @@ $('reportYear').onchange=()=>{reportSelected=Number($('reportYear').value);rende
 let promptInstall;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e});$('install').onclick=async()=>{if(promptInstall){promptInstall.prompt();await promptInstall.userChoice;promptInstall=null}else alert('Use your browser menu: Install app or Add to Home screen.')};$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);alert('App link copied')}}catch{}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});render();start();
 
+
 const originalPaintMap=paintMap;
+const lots=plans.map(p=>({p,x:165+(p.x-1)*52,y:44+(p.y-1)*52,w:p.w*52,h:p.h*52}));
+const roadLoop=[[145,24],[705,24],[705,584],[145,584],[145,24]];
+function routePoint(path,u){let lengths=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),d=u*lengths.reduce((a,b)=>a+b,0);for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){let a=path[i],b=path[i+1],v=lengths[i]?d/lengths[i]:0;return [a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v,Math.atan2(b[1]-a[1],b[0]-a[0])]}d-=lengths[i]}}
 function livingMap(t){
  if(tab==='campus'){
- originalPaintMap();
- const c=$('map').getContext('2d'), rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}, circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+ originalPaintMap();const c=$('map').getContext('2d');
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)},circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+ function line(path,color,width){c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';c.beginPath();path.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}
+ // Permanent perimeter road and access road outside every reserved building parcel.
+ line(roadLoop,'#777f79',14);line([[705,584],[805,584]],'#777f79',14);
+ c.setLineDash([7,9]);line(roadLoop,'#e9e5cb',1);line([[705,584],[805,584]],'#e9e5cb',1);c.setLineDash([]);
+ // Pedestrian paths on parcel boundaries only, never through a reserved parcel.
+ const edges=[];for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){let x=165+i*52,y=44+j*52;for(const [dx,dy] of [[52,0],[0,52]]){if(x+dx>685||y+dy>564)continue;let mx=x+dx/2,my=y+dy/2;if(lots.some(l=>mx>l.x&&mx<l.x+l.w&&my>l.y&&my<l.y+l.h))continue;edges.push([[x,y],[x+dx,y+dy]]);line([[x,y],[x+dx,y+dy]],'#e5dfc5',3)}}
  if(s.land){
- const road='#a4aaa2';rect(0,174,823,13,road);rect(412,0,12,620,road);rect(165,392,520,10,road);
- for(let i=0;i<38;i++){let x=174+(i*83)%500,y=49+(i*127)%510;if(plans.some(p=>s.builds[p.id]&&x>=165+(p.x-1)*52&&x<165+(p.x+p.w-1)*52&&y>=44+(p.y-1)*52&&y<44+(p.y+p.h-1)*52)||Math.abs(y-180)<18||Math.abs(x-418)<16||Math.abs(y-397)<14)continue;circle(x+2,y+3,6,'#77966b');circle(x,y,5,'#497b48');}
- for(const p of plans){const b=s.builds[p.id];if(!b)continue;let x=170+(p.x-1)*52,y=49+(p.y-1)*52,w=p.w*52-10,h=p.h*52-10;
- if(active(p.id)&&p.floors){let d=Math.min(17,3+p.floors*1.5);rect(x+w,y+d, d,h-d,'#405e57');rect(x,y+h,w,d,'#526e63');rect(x+3,y+3,w-6,5,'#e6eee4');for(let j=10;j<w-7;j+=15)rect(x+j,y+h-5,7,3,'#e9d8a1');}
- if(!active(p.id)){let a=(playing?t:0)/600;rect(x+8,y+8,4,22,'#755b30');c.strokeStyle='#a16b24';c.lineWidth=3;c.beginPath();c.moveTo(x+10,y+8);c.lineTo(x+10+Math.cos(a)*18,y+8+Math.sin(a)*12);c.stroke();circle(x+10,y+8,3,'#ffdc73');}
+ for(const l of lots){const p=l.p,b=s.builds[p.id];if(!b)continue;let x=l.x+5,y=l.y+5,w=l.w-10,h=l.h-10;
+ if(active(p.id)&&p.floors){rect(x+2,y+2,w-4,4,'#e6eee4');rect(x+w-5,y+5,4,h-10,'#405e57');rect(x+2,y+h-5,w-4,4,'#526e63');}
+ if(!active(p.id)){let a=(playing?t:0)/600;rect(x+12,y+12,3,15,'#755b30');c.strokeStyle='#a16b24';c.lineWidth=2;c.beginPath();c.moveTo(x+13,y+13);c.lineTo(x+13+Math.cos(a)*9,y+13+Math.sin(a)*9);c.stroke();}
  }
- const clock=(playing?t:0)/1000;
- const open=plans.filter(p=>active(p.id));
- if(open.length){let count=Math.min(90,s.staff.length+s.factoryStaff);for(let i=0;i<count;i++){let p=open[i%open.length],q=open[(i+1)%open.length],x=165+(p.x-.5)*52,y=44+(p.y-.5)*52,X=165+(q.x-.5)*52,Y=44+(q.y-.5)*52,u=(clock*.09+i*.173)%1;let px=u<.5?x+(X-x)*u*2:X,py=u<.5?y:y+(Y-y)*(u-.5)*2;circle(px+1,py+2,3,'#294b3d55');circle(px,py,2.5,['#f7e8bb','#285e8a','#b45f46','#f9faf4'][i%4]);}}
- if(active('factory')&&active('repair')){let n=Math.min(7,s.shipments.filter(z=>!z.done).length);for(let i=0;i<n;i++){let u=(clock*.07+i/n)%1, x=u<.5?418:418+(805-418)*(u-.5)*2,y=u<.5?550-(550-180)*u*2:180;rect(x-9,y-5,18,10,'#f4f1dc');rect(x+5,y-5,5,10,'#c78338');rect(x-6,y+4,4,3,'#34443e');rect(x+5,y+4,4,3,'#34443e');}}
- rect(12,65,140,55,'#f5faf0e8');c.fillStyle='#254b38';c.textAlign='left';c.font='bold 12px system-ui';c.fillText('LIVING TOWNSHIP',20,81);c.font='11px system-ui';c.fillText(open.length+' active facilities',20,96);c.fillText(s.coverage.filter(v=>v.open).length+' / '+markets.length+' markets open',20,110);
+ const clock=(playing?t:0)/1000,open=plans.filter(p=>active(p.id));
+ const busy=edges.filter(e=>lots.some(l=>active(l.p.id)&&e.every(([x,y])=>x>=l.x&&x<=l.x+l.w&&y>=l.y&&y<=l.y+l.h)));
+ for(let i=0;i<Math.min(90,s.staff.length+s.factoryStaff)&&busy.length;i++){let e=busy[i%busy.length],u=(clock*.12+i*.173)%1,[x,y]=routePoint(e,i%2?u:1-u);circle(x,y,2,['#285e8a','#b45f46','#f9faf4'][i%3]);}
+ if(active('factory')&&active('repair')){let n=Math.min(7,s.shipments.filter(z=>!z.done).length);const freight=[[145,584],[705,584],[805,584]];for(let i=0;i<n;i++){let [x,y,angle]=routePoint(freight,(clock*.07+i/n)%1);c.save();c.translate(x,y);c.rotate(angle);rect(-8,-4,16,8,'#f4f1dc');rect(4,-4,4,8,'#c78338');rect(-5,3,3,2,'#34443e');rect(4,3,3,2,'#34443e');c.restore();}}
+ rect(12,65,125,55,'#f5faf0e8');c.fillStyle='#254b38';c.textAlign='left';c.font='bold 11px system-ui';c.fillText('LIVING TOWNSHIP',18,81);c.font='11px system-ui';c.fillText(open.length+' active facilities',18,96);c.fillText(s.coverage.filter(v=>v.open).length+' / '+markets.length+' markets open',18,110);
  }
  }
  requestAnimationFrame(livingMap);
 }
 requestAnimationFrame(livingMap);
-
 </script></body></html>

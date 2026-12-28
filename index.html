@@ -119,7 +119,7 @@ function livingMap(t){
  const clock=(playing?t:0)/1000,open=plans.filter(p=>active(p.id));
  const busy=edges.filter(e=>lots.some(l=>active(l.p.id)&&e.every(([x,y])=>x>=l.x&&x<=l.x+l.w&&y>=l.y&&y<=l.y+l.h)));
  for(let i=0;i<Math.min(90,s.staff.length+s.factoryStaff)&&busy.length;i++){let e=busy[i%busy.length],u=(clock*.12+i*.173)%1,[x,y]=routePoint(e,i%2?u:1-u);circle(x,y,2,['#285e8a','#b45f46','#f9faf4'][i%3]);}
- if(active('factory')&&active('repair')){let n=Math.min(7,s.shipments.filter(z=>!z.done).length);const freight=[[145,584],[705,584],[805,584]];for(let i=0;i<n;i++){let [x,y,angle]=routePoint(freight,(clock*.07+i/n)%1);c.save();c.translate(x,y);c.rotate(angle);rect(-8,-4,16,8,'#f4f1dc');rect(4,-4,4,8,'#c78338');rect(-5,3,3,2,'#34443e');rect(4,3,3,2,'#34443e');c.restore();}}
+ if(active('factory')&&active('repair')){let n=Math.min(12,Math.max(2,s.shipments.filter(z=>!z.done).length));const freight=roadLoop;for(let i=0;i<n;i++){let [x,y,angle]=routePoint(freight,(clock*.07+i/n)%1);c.save();c.translate(x,y);c.rotate(angle);rect(-8,-4,16,8,'#f4f1dc');rect(4,-4,4,8,'#c78338');rect(-5,3,3,2,'#34443e');rect(4,3,3,2,'#34443e');c.restore();}}
  rect(12,65,125,55,'#f5faf0e8');c.fillStyle='#254b38';c.textAlign='left';c.font='bold 11px system-ui';c.fillText('LIVING TOWNSHIP',18,81);c.font='11px system-ui';c.fillText(open.length+' active facilities',18,96);c.fillText(s.coverage.filter(v=>v.open).length+' / '+markets.length+' markets open',18,110);
  }
  }
